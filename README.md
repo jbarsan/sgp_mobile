@@ -66,8 +66,7 @@ Crie o arquivo `.env` na raiz a partir do modelo `.env.example`:
 cp .env.example .env
 ```
 
-Preencha `ADMIN_MASTER_EMAIL`, `GOOGLE_MAPS_API_KEY` e as chaves do Firebase no `.env`.
-Na versão Web, informe também sua chave no `<script>` do Google Maps em `web/index.html`.
+Preencha `ADMIN_MASTER_EMAIL`, `GOOGLE_MAPS_API_KEY` e as chaves do Firebase no `.env` (utilizado automaticamente no Android, Web e Dart).
 
 ### 3. Regras do Cloud Firestore
 Publique o conteúdo do arquivo `firestore.rules` na aba **Firestore Database → Regras** do Firebase Console.

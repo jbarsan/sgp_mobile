@@ -44,8 +44,28 @@
 
   <title>SGP Mobile — CPPT/MPPI</title>
   <link rel="manifest" href="manifest.json">
-  <!-- Para testar o Google Maps na Web, substitua SUA_CHAVE_GOOGLE_MAPS pela sua API Key -->
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBeROvwuAThDY16vMkBorXaCwgAJ2EhDqo"></script>
+  <!-- Carrega a chave do Google Maps a partir do arquivo .env empacotado nos assets -->
+  <script>
+    (function () {
+      fetch('assets/.env')
+        .then(function (response) {
+          if (!response.ok) return '';
+          return response.text();
+        })
+        .then(function (envText) {
+          var match = envText.match(/^\s*GOOGLE_MAPS_API_KEY\s*=\s*(.+)\s*$/m);
+          var apiKey = match ? match[1].trim().replace(/^["']|["']$/g, '') : '';
+          if (!apiKey || apiKey === 'sua_chave_google_maps_aqui') return;
+          var script = document.createElement('script');
+          script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(apiKey);
+          script.async = true;
+          document.head.appendChild(script);
+        })
+        .catch(function (err) {
+          console.warn('Não foi possível carregar GOOGLE_MAPS_API_KEY do .env:', err);
+        });
+    })();
+  </script>
 </head>
 
 <body>

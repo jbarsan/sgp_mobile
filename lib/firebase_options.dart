@@ -3,6 +3,7 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 // Default [FirebaseOptions] for use with your Firebase apps.
 //
@@ -49,20 +50,22 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAKDKhUGLszcBvpWvlfqC167hLjIyANcXc',
-    appId: '1:363442296174:web:342f0126c137b685521d7f',
-    messagingSenderId: '363442296174',
-    projectId: 'sgp-mobile-f06fc',
-    authDomain: 'sgp-mobile-f06fc.firebaseapp.com',
-    storageBucket: 'sgp-mobile-f06fc.firebasestorage.app',
+  static String _env(String key) => (dotenv.env[key] ?? '').trim();
+
+  static FirebaseOptions get web => FirebaseOptions(
+    apiKey: _env('FIREBASE_API_KEY_WEB'),
+    appId: _env('FIREBASE_APP_ID_WEB'),
+    messagingSenderId: _env('FIREBASE_MESSAGING_SENDER_ID'),
+    projectId: _env('FIREBASE_PROJECT_ID'),
+    authDomain: _env('FIREBASE_AUTH_DOMAIN'),
+    storageBucket: _env('FIREBASE_STORAGE_BUCKET'),
   );
 
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDnHNRB_nDLpOFPvMdODt68oEoCe_oHNnk',
-    appId: '1:363442296174:android:2fa1e83b1714b670521d7f',
-    messagingSenderId: '363442296174',
-    projectId: 'sgp-mobile-f06fc',
-    storageBucket: 'sgp-mobile-f06fc.firebasestorage.app',
+  static FirebaseOptions get android => FirebaseOptions(
+    apiKey: _env('FIREBASE_API_KEY_ANDROID'),
+    appId: _env('FIREBASE_APP_ID_ANDROID'),
+    messagingSenderId: _env('FIREBASE_MESSAGING_SENDER_ID'),
+    projectId: _env('FIREBASE_PROJECT_ID'),
+    storageBucket: _env('FIREBASE_STORAGE_BUCKET'),
   );
 }
