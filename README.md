@@ -45,7 +45,7 @@ Aplicativo multiplataforma desenvolvido em **Flutter** para apoiar a operação 
 
 ## Arquitetura e Stack Tecnológica
 
-- **Padrão:** MVC / MVVM com gerenciamento de estado reativo via `provider` (`models/`, `views/`, `controllers/`, `services/`, `utils/`).
+- **Padrão:** MVC com gerenciamento de estado reativo via `provider` (`models/`, `views/`, `controllers/`, `services/`, `utils/`).
 - **Backend (BaaS):** `firebase_core`, `firebase_auth`, `cloud_firestore`, `google_sign_in`.
 - **Mapas e Localização:** `google_maps_flutter`, `google_maps_routes`, `geolocator`, `geocoding`, `http`.
 - **Configuração e Formatação:** `flutter_dotenv`, `intl`, `material_ui`.
